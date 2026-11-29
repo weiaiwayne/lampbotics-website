@@ -73,6 +73,7 @@ h2 { font-size: clamp(2.1rem, 4vw, 3.6rem); margin-bottom: 20px; }
 h3 { font-size: 1.55rem; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 12px; }
 h4 { font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 14px; }
 p { margin-bottom: 18px; }
+.footer__heading { font-family: var(--font-body); font-size: .8rem; font-weight: 800; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 14px; }
 strong, b { font-weight: 800; }
 em { font-style: italic; }
 
