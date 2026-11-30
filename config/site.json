@@ -13,53 +13,63 @@
 
   "packages": [
     {
-      "id": "lesson-story",
-      "name": "Lesson Story",
-      "door": "families",
+      "id": "family-season",
+      "name": "Family Season",
+      "doors": ["christian", "families"],
       "price": 199,
       "per": "",
-      "summary": "One custom 2–4 minute kids' learning video.",
-      "includes": ["One 2–4 minute custom video", "Your topic, lesson goal and age group", "2 revision rounds"],
-      "revisions": "2 revision rounds"
+      "summary": "A season of 5–6 short episodes on one topic or theme.",
+      "includes": ["5–6 custom episodes on one topic or theme", "Your learning goal and age group", "2 revision rounds per season"],
+      "revisions": "2 revision rounds per season"
     },
     {
-      "id": "class-series",
-      "name": "Class Series",
-      "door": "families",
+      "id": "extended-season",
+      "name": "Extended Season",
+      "doors": ["christian", "families"],
       "price": 499,
       "per": "",
-      "summary": "Four custom videos, such as a four-week unit or a VBS week.",
-      "includes": ["Four custom videos that build on each other", "Great for a four-week unit or VBS week", "2 revision rounds across the series"],
-      "revisions": "2 revision rounds across the series"
+      "summary": "About 10–12 episodes, or a full semester or VBS set.",
+      "includes": ["About 10–12 custom episodes", "Enough for a semester, a long unit or a VBS set", "2 revision rounds per season"],
+      "revisions": "2 revision rounds per season"
     },
     {
-      "id": "starter-shorts",
-      "name": "Starter Shorts",
-      "door": "business",
+      "id": "business-season",
+      "name": "Business Season",
+      "doors": ["business"],
       "price": 399,
       "per": "",
-      "summary": "Four 15–45 second Reels or Shorts for your brand or mission.",
-      "includes": ["Four 15–45 second vertical videos", "Ready for Instagram, YouTube Shorts and TikTok", "1 revision round per video"],
+      "summary": "A season of 5–6 short videos for Reels or Shorts.",
+      "includes": ["5–6 short vertical videos", "Ready for Instagram Reels, YouTube Shorts and TikTok", "1 revision round per video"],
       "revisions": "1 revision round per video"
     },
     {
       "id": "presence-plan",
       "name": "Presence Plan",
-      "door": "business",
+      "doors": ["business"],
       "price": 499,
       "per": "month",
-      "summary": "Six short videos every month to keep your channels active.",
-      "includes": ["Six short videos every month", "A simple monthly content plan", "1 revision round per video"],
+      "summary": "A new season of shorts every month to keep your channels active.",
+      "includes": ["A new season of short videos every month", "A simple monthly content plan", "1 revision round per video"],
       "revisions": "1 revision round per video"
     },
     {
       "id": "browser-game",
       "name": "Browser game",
-      "door": "families",
+      "doors": ["christian", "families"],
       "price": null,
       "per": "",
-      "summary": "A simple game that plays in any web browser, for a lesson or event.",
-      "includes": ["Plays on phones, tablets and computers, nothing to install", "Built around your lesson or message", "Quoted case by case"],
+      "summary": "A simple game that plays in any web browser, for a lesson, unit or event.",
+      "includes": ["Plays on phones, tablets and computers, nothing to install", "Built around your lesson or theme", "Quoted case by case"],
+      "revisions": "Agreed in the quote"
+    },
+    {
+      "id": "podcast",
+      "name": "Podcast",
+      "doors": ["business"],
+      "price": null,
+      "per": "",
+      "summary": "A podcast for your brand or mission, made by our audio studio.",
+      "includes": ["Format, length and schedule shaped around your goals", "Produced by the studio behind Bots Save America", "Quoted case by case"],
       "revisions": "Agreed in the quote"
     }
   ]

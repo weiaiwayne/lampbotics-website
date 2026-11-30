@@ -36,23 +36,32 @@ if GA_ID and not re.fullmatch(r"G-[A-Z0-9]{4,16}", GA_ID):
     sys.exit(f"config/site.json: ga4MeasurementId {GA_ID!r} doesn't look like a GA4 ID (G-XXXXXXX)")
 
 DOORS = {
-    "families": {"label": "Families & groups", "path": "/families",
-                 "who": "your family, class, co-op or church"},
-    "business": {"label": "Businesses & nonprofits", "path": "/business",
+    "christian": {"label": "Christian families & churches", "tag": "Christian families", "path": "/christian-families",
+                  "who": "your family, Sunday school, VBS or church"},
+    "families": {"label": "Families & educators", "tag": "Families & educators", "path": "/families",
+                 "who": "your family, co-op or class"},
+    "business": {"label": "Businesses & nonprofits", "tag": "Organizations", "path": "/business",
                  "who": "your business or nonprofit"},
 }
+
+
+def in_door(k, door):
+    return door == "all" or door in k["doors"]
 
 # file -> (canonical path or None for noindex, title, description, schema kind)
 PAGES = {
     "index.html": ("/", "LampBotics AI | Custom kids' videos, games & short video, made by AI agents",
-        "Done-for-you media from our AI studio: custom learning videos and browser games for families, "
-        "churches and classes, and short videos for businesses and nonprofits.", "home"),
-    "families.html": ("/families", "Custom kids' learning videos & games for families, churches and classes | LampBotics AI",
-        "Custom 2–4 minute learning videos and simple browser games for parent groups, homeschool co-ops, "
-        "Sunday schools and classes. Fixed scope, clear prices, broadly Christian.", "families"),
+        "Done-for-you media from our AI studio: seasons of custom kids' learning videos and browser games "
+        "for churches, families and educators, and short video for organizations.", "home"),
+    "christian-families.html": ("/christian-families", "Bible & faith videos for Christian families, Sunday schools and VBS | LampBotics AI",
+        "Seasons of short faith-based learning videos and simple browser games for Christian families, "
+        "Sunday schools, VBS and co-ops. Broadly Christian, clear prices.", "christian"),
+    "families.html": ("/families", "Custom learning video seasons for families, co-ops and classes | LampBotics AI",
+        "Custom seasons of short learning videos and simple browser games for parent groups, homeschool "
+        "co-ops and classes, on any topic you teach. Fixed scope, clear prices.", "families"),
     "business.html": ("/business", "Short videos for businesses & nonprofits | LampBotics AI",
-        "Done-for-you Reels, Shorts and YouTube videos for businesses and nonprofits that want to be seen "
-        "without learning AI tools. Led by a professor of communication.", "business"),
+        "Done-for-you seasons of Reels and Shorts, monthly video plans and podcasts for businesses and "
+        "nonprofits that want to be seen without learning AI tools.", "business"),
     "start.html": ("/start", "Start a project | LampBotics AI",
         "Tell us what you'd like to build. Chat with Lumi, our intake assistant, or use a simple form, "
         "and a person on our team will follow up.", "page"),
@@ -131,38 +140,40 @@ def promo_badge(_attrs=None):
 
 def render_pricing(attrs):
     door = attrs.get("door", "all")
-    pkgs = sorted(PACKAGES, key=lambda k: (0 if door in ("all", k["door"]) else 1))
+    pkgs = sorted(PACKAGES, key=lambda k: (0 if in_door(k, door) else 1))
     out = []
     if PROMO_ON:
         out.append(f'<p class="pricing__promo">{promo_badge()} '
                    f'<span>For our first clients. Prices below already include it.</span></p>')
     out.append('<div class="price-grid">')
     for k in pkgs:
-        mine = door == "all" or k["door"] == door
-        tag = "For families & groups" if k["door"] == "families" else "For organizations"
+        mine = in_door(k, door)
+        home = door if door in k["doors"] else k["doors"][0]
+        tag = " · ".join(DOORS[d]["tag"] for d in k["doors"])
+        fam = "business" if "business" in k["doors"] else "families"
         items = "".join(f"<li>{escape(i)}</li>" for i in k["includes"])
         out.append(
-            f'<article class="price-card price-card--{k["door"]}{"" if mine else " price-card--other"}" id="pkg-{k["id"]}">'
+            f'<article class="price-card price-card--{fam}{"" if mine else " price-card--other"}" id="pkg-{k["id"]}">'
             f'<span class="price-card__tag">{escape(tag)}</span>'
             f'<h3 class="price-card__name">{escape(k["name"])}</h3>'
             f'{price_html(k)}'
             f'<p class="price-card__summary">{escape(k["summary"])}</p>'
             f'<ul class="price-card__list">{items}</ul>'
             f'<a class="btn {"btn--primary" if mine else "btn--secondary"} btn--small" '
-            f'href="/start?for={k["door"]}&amp;package={k["id"]}" aria-label="{"Get a quote for a" if k["price"] is None else "Get started with"} {escape(k["name"])}">'
+            f'href="/start?for={home}&amp;package={k["id"]}" aria-label="{"Get a quote for a" if k["price"] is None else "Get started with"} {escape(k["name"])}">'
             f'{"Get a quote" if k["price"] is None else "Get started"}</a>'
             f'</article>')
     out.append('</div>')
     out.append('<p class="pricing__note"><strong>Fixed scope, plainly stated.</strong> Before we start, we agree in '
-               'writing on exactly what you get. Each package includes the revision rounds listed above; anything '
-               'beyond that scope is quoted separately before any work begins. Browser games are quoted case by case. '
-               'We don\'t build custom apps.</p>')
+               'writing on exactly what you get. Family seasons include 2 revision rounds per season; business videos '
+               'include 1 revision round per video. Anything beyond that scope is quoted separately before any work '
+               'begins. Browser games and podcasts are quoted case by case. We don\'t build custom apps.</p>')
     return "\n".join(out)
 
 
 def render_promo_line(attrs):
     door = attrs.get("door", "all")
-    priced = [k for k in PACKAGES if k["price"] is not None and door in ("all", k["door"])]
+    priced = [k for k in PACKAGES if k["price"] is not None and in_door(k, door)]
     low = min(priced, key=lambda k: k["price"])
     if PROMO_ON:
         return (f'<span class="promo-line">Packages from <s>{money(low["price"])}</s> '
@@ -174,7 +185,7 @@ def render_package_options(_attrs):
     opts = ['<option value="">Not sure yet</option>']
     for k in PACKAGES:
         price = "quoted per project" if k["price"] is None else money(promo_price(k["price"])) + per(k, True)
-        opts.append(f'<option value="{k["id"]}" data-door="{k["door"]}">{escape(k["name"])} ({price})</option>')
+        opts.append(f'<option value="{k["id"]}" data-doors="{" ".join(k["doors"])}">{escape(k["name"])} ({price})</option>')
     return "\n".join(opts)
 
 
@@ -187,9 +198,10 @@ def render_cta(attrs):
         lede = (f"Tell Lumi, our intake assistant, what you have in mind for {d['who']}. It takes about five "
                 "minutes, and a person on our team follows up.")
     else:
-        buttons = ('<a href="/start?for=families" class="btn btn--primary">For my family, class or church</a>'
+        buttons = ('<a href="/start?for=christian" class="btn btn--primary">For my church or Christian family</a>'
+                   '<a href="/start?for=families" class="btn btn--secondary">For my family, co-op or class</a>'
                    '<a href="/start?for=business" class="btn btn--secondary">For my business or nonprofit</a>')
-        lede = ("Custom kids' learning videos and browser games, or short videos for your organization. "
+        lede = ("Seasons of custom kids' learning videos and browser games, or short video for your organization. "
                 "Pick your door, tell us what you need, and a person on our team follows up.")
     return (f'<section class="section container cta-wrap" aria-labelledby="cta-title">'
             f'<div class="cta-banner" data-animate>'
@@ -212,7 +224,7 @@ BLOCKS = {
 def offer(k):
     o = {"@type": "Offer", "name": k["name"], "description": k["summary"],
          "price": str(promo_price(k["price"])), "priceCurrency": "USD",
-         "url": f"{SITE}{DOORS[k['door']]['path']}#pkg-{k['id']}"}
+         "url": f"{SITE}{DOORS[k['doors'][0]]['path']}#pkg-{k['id']}"}
     if k.get("per") == "month":
         o["priceSpecification"] = {"@type": "UnitPriceSpecification", "price": str(promo_price(k["price"])),
                                    "priceCurrency": "USD", "unitCode": "MON", "referenceQuantity":
@@ -221,7 +233,7 @@ def offer(k):
 
 
 def service(door, name, desc, audience):
-    priced = [k for k in PACKAGES if k["door"] == door and k["price"] is not None]
+    priced = [k for k in PACKAGES if door in k["doors"] and k["price"] is not None]
     return {"@type": "Service", "@id": f"{SITE}{DOORS[door]['path']}#service", "name": name,
             "serviceType": "Custom media production", "description": desc,
             "provider": {"@id": ORG_ID}, "audience": {"@type": "Audience", "audienceType": audience},
@@ -230,13 +242,17 @@ def service(door, name, desc, audience):
 
 
 SERVICES = {
-    "families": service("families", "Custom kids' learning videos and browser games",
-                        "Short custom learning videos and simple browser games for parent groups, homeschool "
-                        "co-ops, Sunday schools and small classes, produced by AI agents with people in charge.",
-                        "Parent groups, homeschool co-ops, Sunday schools, small classes and parents"),
-    "business": service("business", "Short video for businesses and nonprofits",
-                        "Done-for-you Reels, YouTube Shorts and short videos for businesses and nonprofits, "
-                        "produced by AI agents with people in charge.",
+    "christian": service("christian", "Faith-based learning video seasons for Christian families and churches",
+                         "Seasons of short, broadly Christian learning videos and simple browser games for Christian "
+                         "families, Sunday schools, VBS and faith-based co-ops, produced by AI agents with people in charge.",
+                         "Christian families, Sunday schools, VBS programs and faith-based co-ops"),
+    "families": service("families", "Learning video seasons for families and educators",
+                        "Seasons of short custom learning videos and simple browser games for parent groups, homeschool "
+                        "co-ops and classes, produced by AI agents with people in charge.",
+                        "Parent groups, homeschool co-ops, classes and parents"),
+    "business": service("business", "Short video and podcasts for businesses and nonprofits",
+                        "Done-for-you seasons of Reels and Shorts, monthly video plans and podcasts for businesses "
+                        "and nonprofits, produced by AI agents with people in charge.",
                         "Small businesses, local service businesses and nonprofits"),
 }
 
@@ -261,7 +277,7 @@ def jsonld(kind, path, title):
              "gamePlatform": "Web browser", "inLanguage": ["en", "zh", "ja"],
              "image": f"{SITE}/assets/images/bibleplanet/jerusalem.webp",
              "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": ORG_ID}},
-            SERVICES["families"], SERVICES["business"],
+            SERVICES["christian"], SERVICES["families"], SERVICES["business"],
         ]
     elif kind in SERVICES:
         graph += [{"@type": "Organization", "@id": ORG_ID, "name": "LampBotics AI", "url": f"{SITE}/"},

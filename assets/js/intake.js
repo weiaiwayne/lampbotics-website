@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   var API = '/api/intake';
+  var DOORS = { christian: 1, families: 1, business: 1 };
   var $ = function (id) { return document.getElementById(id); };
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -138,7 +139,7 @@
     b.addEventListener('click', function () { chooseDoor(b.getAttribute('data-door'), true); });
   });
   function chooseDoor(door, user) {
-    if (door !== 'families' && door !== 'business') return;
+    if (!DOORS[door]) return;
     document.querySelectorAll('.door-pick__btn').forEach(function (x) {
       x.setAttribute('aria-pressed', String(x.getAttribute('data-door') === door));
     });
@@ -161,7 +162,7 @@
     if (el.leadForm && el.leadForm.package.querySelector('option[value="' + pkg + '"]')) el.leadForm.package.value = pkg;
   }
   var door = qs.get('for');
-  if (door === 'families' || door === 'business') chooseDoor(door, false);
+  if (DOORS[door]) chooseDoor(door, false);
 
   // ---- fallback form
   if (el.leadForm) {

@@ -67,10 +67,10 @@
       <a href="/" class="nav__logo"><img src="/assets/images/favicon.svg" width="44" height="44" alt=""><span class="nav__logo-text">LampBotics <small>AI</small></span></a>
       <button class="nav__toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
       <ul class="nav__links">
-        <li><a href="/families" class="nav__link">Families &amp; groups</a></li>
+        <li><a href="/christian-families" class="nav__link">Christian families</a></li>
+        <li><a href="/families" class="nav__link">Families &amp; educators</a></li>
         <li><a href="/business" class="nav__link">Businesses</a></li>
         <li><a href="/#pricing" class="nav__link">Pricing</a></li>
-        <li><a href="/#work" class="nav__link">Our work</a></li>
         <li><a href="/about" class="nav__link">About</a></li>
         <li><a href="/start" class="nav__link nav__link--cta">Start a project</a></li>
       </ul>
@@ -93,13 +93,17 @@
     <section class="section container intake-section" aria-labelledby="pick-title">
       <h2 id="pick-title" class="intake-section__title">Who is this for?</h2>
       <div class="door-pick" role="group" aria-labelledby="pick-title">
+        <button type="button" class="door-pick__btn door-pick__btn--christian" data-door="christian" aria-pressed="false">
+          <strong>My church or Christian family</strong>
+          <span>Bible &amp; faith video seasons, browser games</span>
+        </button>
         <button type="button" class="door-pick__btn door-pick__btn--families" data-door="families" aria-pressed="false">
-          <strong>My family, class or church</strong>
-          <span>Kids' learning videos &amp; browser games</span>
+          <strong>My family, co-op or class</strong>
+          <span>Learning video seasons on any topic, browser games</span>
         </button>
         <button type="button" class="door-pick__btn door-pick__btn--business" data-door="business" aria-pressed="false">
           <strong>My business or nonprofit</strong>
-          <span>Reels, Shorts &amp; YouTube</span>
+          <span>Reels, Shorts &amp; podcasts</span>
         </button>
       </div>
 
@@ -166,23 +170,25 @@
           <div class="lead-form__row">
             <label>Who is this for?
               <select name="door" required>
-                <option value="families">My family, class or church</option>
+                <option value="christian">My church or Christian family</option>
+                <option value="families">My family, co-op or class</option>
                 <option value="business">My business or nonprofit</option>
               </select>
             </label>
             <label>Organization <small>(optional)</small><input name="organization" maxlength="160" autocomplete="organization"></label>
           </div>
-          <label>What would you like to build?<textarea name="project" rows="4" required maxlength="2000" placeholder="For example: a 3-minute video about Noah for our Sunday school, or four Reels introducing our bakery."></textarea></label>
+          <label>What would you like to build?<textarea name="project" rows="4" required maxlength="2000" placeholder="For example: a six-episode season on the life of Joseph for our Sunday school, a semester of phonics videos for our co-op, or Reels introducing our bakery."></textarea></label>
           <div class="lead-form__row">
             <label>Who is it for? <small>(age range or grade for kids)</small><input name="audience" maxlength="200"></label>
             <label>Package
               <select name="package">
                 <!-- BUILD:package-options --><option value="">Not sure yet</option>
-<option value="lesson-story" data-door="families">Lesson Story ($139)</option>
-<option value="class-series" data-door="families">Class Series ($349)</option>
-<option value="starter-shorts" data-door="business">Starter Shorts ($279)</option>
-<option value="presence-plan" data-door="business">Presence Plan ($349/mo)</option>
-<option value="browser-game" data-door="families">Browser game (quoted per project)</option><!-- /BUILD:package-options -->
+<option value="family-season" data-doors="christian families">Family Season ($139)</option>
+<option value="extended-season" data-doors="christian families">Extended Season ($349)</option>
+<option value="business-season" data-doors="business">Business Season ($279)</option>
+<option value="presence-plan" data-doors="business">Presence Plan ($349/mo)</option>
+<option value="browser-game" data-doors="christian families">Browser game (quoted per project)</option>
+<option value="podcast" data-doors="business">Podcast (quoted per project)</option><!-- /BUILD:package-options -->
               </select>
             </label>
           </div>
@@ -211,7 +217,7 @@
       <div class="footer__grid">
         <div class="footer__brand">
           <a href="/" class="footer__logo"><img src="/assets/images/favicon.svg" width="40" height="40" alt=""><span>LampBotics AI</span></a>
-          <p class="footer__tagline">Custom kids' videos, browser games and short video for organizations, made by our autonomous media studios. Agents do the work. People stay in charge.</p>
+          <p class="footer__tagline">Seasons of custom kids' videos, browser games and short video for organizations, made by our autonomous media studios. Agents do the work. People stay in charge.</p>
           <div class="footer__social">
             <a href="https://www.youtube.com/@LampBoticsKids" target="_blank" rel="noopener" aria-label="LampBotics Kids on YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
             <a href="https://open.spotify.com/show/5mYUYc1UG6PDPk1sd6t3O1" target="_blank" rel="noopener" aria-label="Bots Save America on Spotify"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm5.5 17.3a.75.75 0 0 1-1 .25c-2.85-1.74-6.43-2.13-10.65-1.17a.75.75 0 1 1-.33-1.46c4.62-1.06 8.58-.6 11.74 1.33.36.22.47.69.24 1.05zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.26-2-8.23-2.59-12.09-1.42a.94.94 0 1 1-.54-1.8c4.4-1.33 9.88-.69 13.61 1.6.44.27.58.85.31 1.31zm.13-3.4C15.18 8.3 8.75 8.08 5.03 9.21a1.13 1.13 0 1 1-.65-2.16c4.27-1.3 11.37-1.05 15.85 1.61a1.13 1.13 0 0 1-1.13 1.97z"/></svg></a>
@@ -222,7 +228,8 @@
         <div class="footer__section">
           <h2 class="footer__heading">Services</h2>
           <nav class="footer__links" aria-label="Services">
-            <a href="/families" class="footer__link">Families &amp; groups</a>
+            <a href="/christian-families" class="footer__link">Christian families &amp; churches</a>
+            <a href="/families" class="footer__link">Families &amp; educators</a>
             <a href="/business" class="footer__link">Businesses &amp; nonprofits</a>
             <a href="/#pricing" class="footer__link">Pricing</a>
             <a href="/start" class="footer__link">Start a project</a>
