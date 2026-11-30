@@ -52,7 +52,7 @@ def in_door(k, door):
 PAGES = {
     "index.html": ("/", "LampBotics AI | Autonomous media studios under human stewardship",
         "LampBotics AI: autonomous media studios under human stewardship. We help you turn your ideas into "
-        "videos, games and apps, with clear season pricing.", "home"),
+        "videos and games, with clear season pricing.", "home"),
     "christian-families.html": ("/christian-families", "Bible & faith videos for Christian families, Sunday schools and VBS | LampBotics AI",
         "Seasons of short faith-based learning videos and simple browser games for Christian families, "
         "Sunday schools, VBS and co-ops. Broadly Christian, clear prices.", "christian"),
