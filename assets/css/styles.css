@@ -199,7 +199,7 @@ em { font-style: italic; }
 .nav__toggle--active span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
 
 /* ---------- Home hero ---------- */
-.hero { display: grid; grid-template-columns: 1.08fr 1fr; gap: 48px; align-items: center; padding-block: 56px 100px; }
+.hero { display: grid; grid-template-columns: 1.08fr 1fr; gap: 48px; align-items: center; padding-block: 56px 72px; }
 .hero h1 { max-width: 760px; }
 .hero h1 em { font-style: italic; color: var(--spark); }
 .hero__intro { font-size: 1.22rem; max-width: 580px; }
@@ -706,7 +706,7 @@ em { font-style: italic; }
   .nav__logo img { width: 38px; height: 38px; }
   .section { padding-block: 64px; }
   .hero__intro { font-size: 1.08rem; }
-  .hero-art { min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 28px; padding-block: 40px 20px; }
+  .hero-art { display: none; }
   .hero-art::before { inset: 20px 10px 40px; transform: rotate(-4deg); }
   .tile, .sticker { position: relative; inset: auto; }
   .tile--tv { width: min(320px, 100%); transform: rotate(-2deg); }

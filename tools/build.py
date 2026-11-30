@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://lampbotics.com"
-ASSET_V = "2026113002"
+ASSET_V = "2026113003"
 OG_IMG = f"{SITE}/assets/images/og-share-2026-12.png"
 OG_ALT = ("LampBotics AI: custom kids' videos, browser games and short video for organizations, "
           "made by AI agents and guided by people.")
@@ -50,9 +50,9 @@ def in_door(k, door):
 
 # file -> (canonical path or None for noindex, title, description, schema kind)
 PAGES = {
-    "index.html": ("/", "LampBotics AI | Custom kids' videos, games & short video, made by AI agents",
-        "Done-for-you media from our AI studio: seasons of custom kids' learning videos and browser games "
-        "for churches, families and educators, and short video for organizations.", "home"),
+    "index.html": ("/", "LampBotics AI | Autonomous media studios under human stewardship",
+        "LampBotics AI: autonomous media studios under human stewardship. We help you turn your ideas into "
+        "videos, games and apps, with clear season pricing.", "home"),
     "christian-families.html": ("/christian-families", "Bible & faith videos for Christian families, Sunday schools and VBS | LampBotics AI",
         "Seasons of short faith-based learning videos and simple browser games for Christian families, "
         "Sunday schools, VBS and co-ops. Broadly Christian, clear prices.", "christian"),
