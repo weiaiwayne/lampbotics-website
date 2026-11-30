@@ -1,0 +1,43 @@
+# Installed by server/intake/install.sh (run from deploy.sh). Do not edit in /etc; edit in the repo.
+[Unit]
+Description=LampBotics intake chat backend (lampbotics.com /api/intake)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/node /opt/lampbotics-intake/server.mjs
+ExecReload=/bin/kill -HUP $MAINPID
+WorkingDirectory=/opt/lampbotics-intake
+Environment=NODE_ENV=production HOST=127.0.0.1 PORT=8797 SITE_CONFIG=/opt/lampbotics-intake/site.json
+# Secrets (OLLAMA_API_KEY, GMAIL_APP_PASSWORD) live only here, root-only, outside the repo:
+EnvironmentFile=-/etc/lampbotics/intake.env
+Restart=on-failure
+RestartSec=5
+
+# Keep it light on a busy box
+Nice=19
+IOSchedulingClass=idle
+CPUWeight=10
+CPUQuota=25%
+MemoryMax=160M
+TasksMax=32
+
+# Sandbox: unprivileged throwaway user, read-only system, leads in /var/lib/lampbotics-intake
+DynamicUser=yes
+StateDirectory=lampbotics-intake
+StateDirectoryMode=0700
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target

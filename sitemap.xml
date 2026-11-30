@@ -2,42 +2,54 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://lampbotics.com/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://lampbotics.com/about.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <loc>https://lampbotics.com/families</loc>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://lampbotics.com/services.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <loc>https://lampbotics.com/business</loc>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://lampbotics.com/contact.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <loc>https://lampbotics.com/start</loc>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://lampbotics.com/manifesto.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <loc>https://lampbotics.com/about</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://lampbotics.com/how-we-work</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://lampbotics.com/contact</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://lampbotics.com/privacy</loc>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://lampbotics.com/products/faithtime/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://lampbotics.com/products/lamppath/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://lampbotics.com/projects/synthetic-history/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://lampbotics.com/projects/mirage-alley/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://lampbotics.com/projects/lamptales/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
 </urlset>

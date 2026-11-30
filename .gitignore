@@ -15,3 +15,7 @@ data/
 
 # Claude Code
 .claude/
+
+# Intake backend local data (leads) and secrets
+server/intake/data/
+*.env

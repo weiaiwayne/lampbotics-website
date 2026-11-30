@@ -1,0 +1,66 @@
+{
+  "_README": "The one place to change analytics, the promo and package prices. After editing, run ./deploy.sh (it rebuilds every page and restarts the intake chat).",
+
+  "ga4MeasurementId": "",
+
+  "promo": {
+    "enabled": true,
+    "percentOff": 30,
+    "label": "Founding-client promo"
+  },
+
+  "contactEmail": "lampbotics@gmail.com",
+
+  "packages": [
+    {
+      "id": "lesson-story",
+      "name": "Lesson Story",
+      "door": "families",
+      "price": 199,
+      "per": "",
+      "summary": "One custom 2–4 minute kids' learning video.",
+      "includes": ["One 2–4 minute custom video", "Your topic, lesson goal and age group", "2 revision rounds"],
+      "revisions": "2 revision rounds"
+    },
+    {
+      "id": "class-series",
+      "name": "Class Series",
+      "door": "families",
+      "price": 499,
+      "per": "",
+      "summary": "Four custom videos, such as a four-week unit or a VBS week.",
+      "includes": ["Four custom videos that build on each other", "Great for a four-week unit or VBS week", "2 revision rounds across the series"],
+      "revisions": "2 revision rounds across the series"
+    },
+    {
+      "id": "starter-shorts",
+      "name": "Starter Shorts",
+      "door": "business",
+      "price": 399,
+      "per": "",
+      "summary": "Four 15–45 second Reels or Shorts for your brand or mission.",
+      "includes": ["Four 15–45 second vertical videos", "Ready for Instagram, YouTube Shorts and TikTok", "1 revision round per video"],
+      "revisions": "1 revision round per video"
+    },
+    {
+      "id": "presence-plan",
+      "name": "Presence Plan",
+      "door": "business",
+      "price": 499,
+      "per": "month",
+      "summary": "Six short videos every month to keep your channels active.",
+      "includes": ["Six short videos every month", "A simple monthly content plan", "1 revision round per video"],
+      "revisions": "1 revision round per video"
+    },
+    {
+      "id": "browser-game",
+      "name": "Browser game",
+      "door": "families",
+      "price": null,
+      "per": "",
+      "summary": "A simple game that plays in any web browser, for a lesson or event.",
+      "includes": ["Plays on phones, tablets and computers, nothing to install", "Built around your lesson or message", "Quoted case by case"],
+      "revisions": "Agreed in the quote"
+    }
+  ]
+}

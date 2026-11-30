@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /404.html
+Disallow: /api/
 
 # Sitemap
 Sitemap: https://lampbotics.com/sitemap.xml
