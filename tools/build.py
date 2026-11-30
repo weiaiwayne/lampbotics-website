@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://lampbotics.com"
-ASSET_V = "20261201"
+ASSET_V = "2026113002"
 OG_IMG = f"{SITE}/assets/images/og-share-2026-12.png"
 OG_ALT = ("LampBotics AI: custom kids' videos, browser games and short video for organizations, "
           "made by AI agents and guided by people.")
